@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James Martinez · Senior Full-Stack & AI Engineer</title>
+<meta name="description" content="James Martinez is a senior full-stack and AI engineer building LLM-powered applications, RAG pipelines, and document processing systems with Python, Java, Go, and Rust.">
+<meta property="og:title" content="James Martinez · Senior Full-Stack & AI Engineer">
+<meta property="og:description" content="LLM applications, RAG pipelines, and document processing systems, built on solid backend engineering.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4fff'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='white'%3EJM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one 1120px column; hero pairs the intro with a source-to-fields extraction panel */
+  --bg:#f3f5f8; --surface:#ffffff; --ink:#10151c; --muted:#566170; --line:#d8dee6;
+  --accent:#1f4fff; --accent-soft:rgba(31,79,255,.12); --accent-strong:rgba(31,79,255,.26); --ok:#0f7b4f;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark;
+    --bg:#0b0f15; --surface:#121821; --ink:#e9eef4; --muted:#93a0b1; --line:#252f3d;
+    --accent:#86a3ff; --accent-soft:rgba(134,163,255,.14); --accent-strong:rgba(134,163,255,.32); --ok:#4fd39a;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font-family:var(--display);font-weight:700;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.nav nav{display:flex;gap:22px;flex-wrap:wrap}
+.nav nav a{font-size:15px;color:var(--muted);text-decoration:none}
+.nav nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:72px 0 80px}
+.hero .container{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--muted);margin:0 0 20px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(40px,6.2vw,72px);line-height:1.02;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;color:var(--muted);max-width:34em;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:500;font-size:16px;text-decoration:none;transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-1px);border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){.btn.primary{color:#0b0f15}}
+
+/* extraction panel */
+.extract{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -32px rgba(16,21,28,.35)}
+.pane-head{display:flex;justify-content:space-between;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);color:var(--muted)}
+.source{padding:18px;margin:0;font-size:15.5px;line-height:1.75;border-bottom:1px solid var(--line)}
+mark{background:var(--accent-soft);color:inherit;border-radius:4px;padding:1px 3px;box-shadow:inset 0 -2px 0 var(--accent-strong);transition:background .15s;cursor:default}
+mark.on{background:var(--accent-strong)}
+.fields{list-style:none;margin:0;padding:6px 0}
+.fields li{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:8px 18px;transition:background .15s;cursor:default}
+.fields li.on{background:var(--accent-soft)}
+.fields .k{color:var(--muted)}
+.fields .v{font-size:15px;font-weight:500}
+.fields .g{color:var(--ok)}
+
+/* sections */
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:36px}
+.sec-head .mono{color:var(--accent)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h3{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em;margin:0}
+
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.focus article{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.focus p{margin:0;color:var(--muted);font-size:16px}
+.focus .mono{color:var(--muted)}
+
+.jobs{display:flex;flex-direction:column}
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;padding:26px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
+.job .org{color:var(--muted);margin:2px 0 10px;font-size:16px}
+.job ul{margin:0;padding-left:1.1em;max-width:44em}
+.job li{margin-top:6px}
+.job li::marker{color:var(--accent)}
+
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.project .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.project p{margin:0;color:var(--muted);font-size:16px}
+.project .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-family:var(--mono);font-size:12px;padding:3px 8px;border-radius:6px;background:var(--accent-soft)}
+
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
+.skills div{padding:18px 0;border-top:1px solid var(--line)}
+.skills dt{color:var(--accent);margin-bottom:6px}
+.skills dd{margin:0}
+
+.edu{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.edu p{margin:4px 0 0;color:var(--muted)}
+
+.contact{text-align:left}
+.contact h2{font-size:clamp(32px,5vw,56px);max-width:16em;margin-bottom:28px}
+.contact .mail{font-family:var(--mono);font-size:15px;color:var(--muted);margin:18px 0 0}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:14px}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media (max-width:900px){
+  .hero{padding:48px 0 56px}
+  .hero .container{grid-template-columns:minmax(0,1fr);gap:40px}
+  .focus,.projects{grid-template-columns:minmax(0,1fr)}
+  .skills{grid-template-columns:minmax(0,1fr)}
+  .job{grid-template-columns:minmax(0,1fr)}
+  section{padding:56px 0}
+}
+@media (max-width:560px){
+  .nav nav{gap:14px}
+  .nav nav a.opt{display:none}
+  .fields li{grid-template-columns:86px minmax(0,1fr)}
+  .fields .g{display:none}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="#top">James Martinez</a>
+    <nav aria-label="Sections">
+      <a href="#focus" class="opt">Focus</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills" class="opt">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="container">
+      <div>
+        <p class="status mono"><i></i>Senior Software Engineer at Entrada · New Mexico, US</p>
+        <h1>I build AI systems that <em>show their evidence</em>.</h1>
+        <p class="lede">Senior full-stack and AI engineer with 10+ years of experience. I ship LLM applications, RAG pipelines, and document processing systems on top of solid backend engineering in Python, Java, Go, and Rust.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Get in touch</a>
+          <a class="btn" href="https://github.com/Tree-King-dev">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/james-martinez">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="extract" aria-label="Example: structured fields extracted from a short profile, each linked to its source text">
+        <div class="pane-head mono"><span>source · profile.txt</span><span>5 spans</span></div>
+        <p class="source">James Martinez is a <mark data-f="role">Senior Full-Stack &amp; AI Engineer</mark> based in <mark data-f="location">New Mexico, US</mark>, with <mark data-f="experience">over 10 years</mark> of experience building reliable, scalable software. He works across <mark data-f="languages">Python, Java, Go, Rust, and TypeScript</mark>, and currently focuses on <mark data-f="focus">LLM applications, RAG pipelines, and document processing</mark>.</p>
+        <div class="pane-head mono"><span>extracted fields</span><span>hover to trace</span></div>
+        <ul class="fields">
+          <li data-f="role" tabindex="0"><span class="k mono">role</span><span class="v">Senior Full-Stack &amp; AI Engineer</span><span class="g mono">✓ grounded</span></li>
+          <li data-f="location" tabindex="0"><span class="k mono">location</span><span class="v">New Mexico, US</span><span class="g mono">✓ grounded</span></li>
+          <li data-f="experience" tabindex="0"><span class="k mono">experience</span><span class="v">10+ years</span><span class="g mono">✓ grounded</span></li>
+          <li data-f="languages" tabindex="0"><span class="k mono">languages</span><span class="v">Python · Java · Go · Rust · TypeScript</span><span class="g mono">✓ grounded</span></li>
+          <li data-f="focus" tabindex="0"><span class="k mono">focus</span><span class="v">LLM apps · RAG · document processing</span><span class="g mono">✓ grounded</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section id="focus">
+    <div class="container">
+      <div class="sec-head"><span class="mono">Focus</span><h2>What I build</h2></div>
+      <div class="focus">
+        <article>
+          <h3>AI &amp; LLM systems</h3>
+          <p>RAG pipelines, embeddings and vector search, structured document extraction, and model evaluation. Every output links back to its source, and reviewers can correct it.</p>
+          <span class="mono">OpenAI · Anthropic · LangChain · pgvector</span>
+        </article>
+        <article>
+          <h3>Backend &amp; distributed systems</h3>
+          <p>REST APIs and microservices with asynchronous processing, concurrency, and retry-safe integrations. Rust where performance and type safety matter most.</p>
+          <span class="mono">FastAPI · Spring Boot · Go · Rust/Tokio</span>
+        </article>
+        <article>
+          <h3>Full-stack products</h3>
+          <p>React and Next.js interfaces with review queues, validation, accessibility, and role-based access, backed by well-modeled PostgreSQL.</p>
+          <span class="mono">React · Next.js · TypeScript · PostgreSQL</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="sec-head"><span class="mono">Experience</span><h2>Where I've worked</h2></div>
+      <div class="jobs">
+        <div class="job">
+          <div class="when mono">12/2024 – Present</div>
+          <div>
+            <h3>Senior Software Engineer</h3>
+            <p class="org">Entrada · Santa Fe, New Mexico</p>
+            <ul>
+              <li>Lead development of AI-powered document processing applications with Python, FastAPI, React, Next.js, TypeScript, and PostgreSQL.</li>
+              <li>Design LLM solutions using OpenAI APIs, RAG, embeddings, vector search, and structured extraction, with human-in-the-loop validation.</li>
+              <li>Build backend services in Java, Spring Boot, and Go, plus performance-focused utilities in Rust with Tokio and Serde.</li>
+              <li>Drive architecture, database optimization, automated testing, and code reviews while mentoring developers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when mono">11/2022 – 09/2024</div>
+          <div>
+            <h3>Software Engineer</h3>
+            <p class="org">Tartle · Santa Fe, New Mexico</p>
+            <ul>
+              <li>Developed Python and JavaScript case-management views with configurable validations, review queues, and escalation handoffs.</li>
+              <li>Connected case activity to reporting exports, with checks for duplicate submissions, changed statuses, and incomplete records.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when mono">10/2016 – 06/2019</div>
+          <div>
+            <h3>Full-Stack Software Engineer</h3>
+            <p class="org">LoadStorm · Albuquerque, New Mexico</p>
+            <ul>
+              <li>Delivered React and Django intake screens with draft recovery, validation, and staff review queues.</li>
+              <li>Implemented role-based field visibility, activity history, and retry-safe external imports for clinical operations.</li>
+              <li>Wrote pytest integration tests for partial submissions, conflicting edits, and failed upstream requests.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <div class="when mono">01/2017 – 03/2019</div>
+          <div>
+            <h3>Software Developer</h3>
+            <p class="org">OpenMake Software · Santa Fe, New Mexico</p>
+            <ul>
+              <li>Implemented C#/ASP.NET MVC, SQL Server, and JavaScript changes for content portals, form workflows, and administrative reports.</li>
+              <li>Fixed production defects and improved form accessibility, SQL queries, and reusable validation.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="sec-head"><span class="mono">Projects</span><h2>Selected work</h2></div>
+      <div class="projects">
+        <article class="project">
+          <div class="meta mono"><span>Applied AI</span><span>2023 – Present</span></div>
+          <h3>Document Extraction &amp; Evidence Review</h3>
+          <p>A workflow for uploading files, extracting structured values, linking each result to its source text, and recording reviewer corrections. Test documents with missing, conflicting, and ambiguous fields make model revisions easy to compare.</p>
+          <div class="tags"><span class="tag">LLM extraction</span><span class="tag">Source grounding</span><span class="tag">Regression checks</span></div>
+        </article>
+        <article class="project">
+          <div class="meta mono"><span>SaaS analytics</span><span>2019 – 2023</span></div>
+          <h3>Customer Engagement Analytics &amp; Event Quality</h3>
+          <p>Event normalization and deduplication rules feeding engagement analytics, with separate event-time and ingestion-time handling for late data, and reconciliations between raw activity and cohort reports.</p>
+          <div class="tags"><span class="tag">Event pipelines</span><span class="tag">Deduplication</span><span class="tag">Reconciliation</span></div>
+        </article>
+        <article class="project">
+          <div class="meta mono"><span>Healthcare workflows</span><span>2017 – 2019</span></div>
+          <h3>Clinical Intake &amp; Records Integration</h3>
+          <p>Multi-step intake forms with saved drafts, review states, and staff-specific field access. Upstream records integrate through versioned payloads and retry-safe imports, tested against partial failures and conflicting updates.</p>
+          <div class="tags"><span class="tag">React + Django</span><span class="tag">RBAC</span><span class="tag">Audit history</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="sec-head"><span class="mono">Skills</span><h2>Tools I work with</h2></div>
+      <dl class="skills">
+        <div><dt class="mono">Languages</dt><dd>Python, Java, Go, Rust, TypeScript, JavaScript, C#, SQL, T-SQL, Bash</dd></div>
+        <div><dt class="mono">AI &amp; LLM engineering</dt><dd>OpenAI API, Anthropic API, RAG, LangChain, embeddings, vector search, pgvector, prompt engineering, LLM output validation, model evaluation</dd></div>
+        <div><dt class="mono">Backend</dt><dd>FastAPI, Django, Flask, Spring Boot, Hibernate, Gin, Axum, Tokio, Node.js, Express, ASP.NET MVC, microservices</dd></div>
+        <div><dt class="mono">Frontend</dt><dd>React, Next.js, Redux Toolkit, Tailwind CSS, Bootstrap, responsive design, accessibility (WCAG)</dd></div>
+        <div><dt class="mono">Databases</dt><dd>PostgreSQL, SQL Server, MySQL, Redis, query optimization, schema design, data migration, ETL workflows</dd></div>
+        <div><dt class="mono">Cloud &amp; DevOps</dt><dd>AWS (EC2, S3, RDS, Lambda), Docker, Kubernetes, GitHub Actions, CI/CD, Linux</dd></div>
+        <div><dt class="mono">Testing</dt><dd>pytest, JUnit, Jest, Playwright, unit and integration testing</dd></div>
+        <div><dt class="mono">Practices</dt><dd>Distributed systems, concurrency, OAuth 2.0, JWT, RBAC, secure coding, code reviews, Agile/Scrum</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="sec-head"><span class="mono">Education</span></div>
+      <div class="edu">
+        <div>
+          <h3>Master of Science, Computer Science</h3>
+          <p>New Mexico State University · Las Cruces, New Mexico</p>
+        </div>
+        <span class="mono" style="color:var(--muted)">2014 – 2016</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="container">
+      <div class="sec-head"><span class="mono">Contact</span></div>
+      <h2>Have a hard problem in AI or backend engineering? Let's talk.</h2>
+      <div class="cta">
+        <a class="btn primary" href="mailto:mankinreal.dev@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/james-martinez">LinkedIn</a>
+        <a class="btn" href="https://github.com/Tree-King-dev">GitHub</a>
+      </div>
+      <p class="mail">mankinreal.dev@gmail.com</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <span>© 2026 James Martinez</span>
+    <span>Farmington, New Mexico, US</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var panel = document.querySelector('.extract');
+  if (!panel) return;
+  function set(name, on) {
+    panel.querySelectorAll('[data-f="' + name + '"]').forEach(function (el) {
+      el.classList.toggle('on', on);
+    });
+  }
+  panel.querySelectorAll('[data-f]').forEach(function (el) {
+    var name = el.getAttribute('data-f');
+    el.addEventListener('mouseenter', function () { set(name, true); });
+    el.addEventListener('mouseleave', function () { set(name, false); });
+    el.addEventListener('focus', function () { set(name, true); });
+    el.addEventListener('blur', function () { set(name, false); });
+  });
+})();
+</script>
+</body>
+</html>
