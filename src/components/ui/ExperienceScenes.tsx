@@ -422,8 +422,8 @@ export const ExperienceLede = ({ headingClassName, className }: { headingClassNa
       apps to platforms.
     </h2>
     <p className={className}>
-      Java business applications at Chengdu Qiyuan, multi-tenant SaaS at Chengdu Tiancheng,{" "}
-      <span className="text-snow">and now microservices, event pipelines, and cloud platforms at Chengdu Rongyun</span>.
+      ML workflows at Senti AI, conversational AI assessment at PAND.AI,{" "}
+      <span className="text-snow">and now AI training tasks, LLM evaluation, and RLHF at Pareto AI</span>.
     </p>
   </>
 );

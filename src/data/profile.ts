@@ -29,31 +29,30 @@ export const SITE_URL = CUSTOM_DOMAIN
 
 /** The person, as the site introduces them. Facts only, all from the résumé; nothing here is invented. */
 export const PROFILE = {
-  name: "Tailong Lin",
-  first: "Tailong",
-  last: "Lin",
-  title: "Senior Software Engineer",
-  /** The second half of the hero's label: "Senior Software Engineer · Backend & Full-Stack" */
-  focus: "Backend & Full-Stack",
+  name: "Xander Luis Mercado",
+  first: "Xander",
+  last: "Mercado",
+  title: "Senior AI / LLM Software Engineer",
+  /** The second half of the hero's label: "Senior AI / LLM Software Engineer · AI Model Evaluation & RLHF" */
+  focus: "AI Model Evaluation & RLHF",
   /** A line the hero and the About card show under the introduction */
-  aka: "If my Chinese name is a little tricky to pronounce, feel free to call me James.",
+  aka: "",
   email: "mankinreal.dev@gmail.com",
   /** Under public/, relative to BASE_URL */
-  resume: "tailong-lin-resume.pdf",
-  resumeDownloadName: "tailong-lin-resume.pdf",
-  city: "Chengdu, Sichuan, China",
-  timeZone: "Asia/Shanghai",
+  resume: "xander-luis-mercado-resume.pdf",
+  resumeDownloadName: "xander-luis-mercado-resume.pdf",
+  city: "Cebu, Philippines",
+  timeZone: "Asia/Manila",
   /** Shown after the local time */
   timeZoneLabel: "UTC+8",
-  // Midnight in Chengdu, not UTC, so the counter reads the same for every visitor
-  careerStart: new Date("2012-07-01T00:00:00+08:00"),
+  careerStart: new Date("2021-10-01T00:00:00+08:00"),
   /** The hero statement, two lines in Antonio */
-  headline: ["Backends at scale.", "Reliable software."],
+  headline: ["AI evaluation.", "Mathematical reasoning."],
   /** The hero line under the statement */
   tagline:
-    "Fourteen years building software, from Java business applications and multi-tenant SaaS to Spring Boot microservices, Kafka pipelines, and cloud platforms in production.",
+    "Senior AI / LLM Software Engineer specializing in AI model evaluation, RLHF, golden solutions, and mathematical reasoning across Python, C++, Go, Rust, and more.",
   intro:
-    "I have spent fourteen years building software: Java business applications at Chengdu Qiyuan, multi-tenant SaaS and technical leadership at Chengdu Tiancheng, and Spring Boot microservices, Kafka event pipelines, and Kubernetes deployments as a senior engineer at Chengdu Rongyun. I own complex engineering projects from technical design through implementation, testing, and deployment.",
+    "I am an AI / ML and LLM Senior Software Engineer with a master's degree in Computer Science from the National University of Singapore. I specialize in AI model evaluation, RLHF data assessment, algorithm design, and mathematical reasoning. I build evaluation frameworks, develop rubrics, create golden solutions, and evaluate model outputs for correctness, efficiency, and reliability.",
   githubUser: GITHUB_USER,
   /** Public profiles. Leave a value empty to hide it everywhere on the site. */
   links: {
@@ -64,23 +63,23 @@ export const PROFILE = {
   /** How I think: three principles */
   principles: [
     {
-      title: "Measure, then optimize.",
-      note: "Latency and reporting time came down by profiling queries, indexes, and caches first, not by guessing where the time went.",
+      title: "Correctness before efficiency.",
+      note: "Evaluate AI-generated code for functional correctness first, then assess computational complexity, memory efficiency, and edge-case handling.",
     },
     {
-      title: "Production is the test.",
-      note: "A service is done when it runs reliably under real traffic, with tests and deployment automated around it, not when the demo works.",
+      title: "Mathematical rigor matters.",
+      note: "Identify errors in assumptions, calculations, and reasoning in solutions involving probability, linear algebra, combinatorics, and optimization.",
     },
     {
-      title: "Leave it maintainable.",
-      note: "Small deployable services, clear schemas, and reviewed code, so the next engineer can change it without fear.",
+      title: "Reproducible evaluation.",
+      note: "Golden solutions with deterministic tests, expected outputs, and clearly defined acceptance criteria ensure consistent model comparisons.",
     },
   ],
   /** Closes the Experience list */
   education: {
-    year: "2008 – 2012",
-    title: "Bachelor of Engineering, Software Engineering",
-    org: "Chengdu University of Information Technology",
+    year: "2019 – 2021",
+    title: "Master of Computing, Computer Science Specialization",
+    org: "National University of Singapore (NUS)",
   },
 } as const;
 
@@ -93,53 +92,53 @@ export const SOCIALS: readonly { label: string; href: string }[] = [
 /** What I do: five services with the real stack behind each */
 export const SERVICES: { title: string; blurb: string; stack: string[]; proof: { label: string; href: string }[] }[] = [
   {
-    title: "Backend services and APIs",
+    title: "AI Model Evaluation & RLHF",
     blurb:
-      "Spring Boot microservices and REST APIs behind enterprise applications, designed for clear contracts, steady latency, and tens of thousands of users.",
-    stack: ["Java", "Spring Boot", "Spring Cloud", "REST APIs", "gRPC"],
+      "Design challenging AI training and evaluation tasks to assess coding accuracy, algorithmic reasoning, and compliance with technical requirements across multiple languages.",
+    stack: ["Python", "C++", "Go", "Rust", "Java", "RLHF", "SFT"],
     proof: [
-      { label: "Workflow platform for 80,000 users", href: "#case-enterprise-workflow-platform" },
-      { label: "Legacy APIs rebuilt, 38% faster", href: "#case-api-modernization" },
+      { label: "LLM coding assessment tasks", href: "#case-llm-evaluation-tasks" },
+      { label: "Evaluation rubrics & response ranking", href: "#case-evaluation-rubrics" },
     ],
   },
   {
-    title: "Event-driven and distributed systems",
+    title: "Golden Solutions & Reference Implementations",
     blurb:
-      "Asynchronous pipelines and background processing that keep requests fast while the heavy work runs elsewhere.",
-    stack: ["Apache Kafka", "RabbitMQ", "Redis", "Microservices", "WebSocket"],
+      "Develop reference implementations supported by deterministic tests, expected outputs, and clearly defined acceptance criteria for consistent model comparisons.",
+    stack: ["Python", "C++", "Go", "Rust", "Unit Testing", "Integration Testing"],
     proof: [
-      { label: "1.5 million events a day on Kafka", href: "#case-kafka-event-pipelines" },
-      { label: "Monolith split into services", href: "#case-cicd-and-services" },
+      { label: "Golden solutions with deterministic tests", href: "#case-golden-solutions" },
+      { label: "Adversarial & edge-case testing", href: "#case-adversarial-testing" },
     ],
   },
   {
-    title: "Data and performance",
+    title: "Mathematical Reasoning Assessment",
     blurb:
-      "Schemas, indexes, and queries tuned against real workloads, with caching where it pays and multi-tenant isolation where it matters.",
-    stack: ["PostgreSQL", "MySQL", "Redis", "Elasticsearch", "SQL optimization"],
+      "Assess mathematical solutions involving probability, linear algebra, combinatorics, numerical analysis, and optimization, identifying errors in assumptions and calculations.",
+    stack: ["Linear Algebra", "Probability", "Graph Theory", "Optimization", "Numerical Methods"],
     proof: [
-      { label: "Multi-tenant SaaS for 120 customers", href: "#case-multi-tenant-saas" },
-      { label: "Reporting time cut by 45%", href: "#case-multi-tenant-saas" },
+      { label: "Mathematical solution evaluation", href: "#case-math-evaluation" },
+      { label: "Algorithm correctness analysis", href: "#case-algorithm-analysis" },
     ],
   },
   {
-    title: "Cloud, delivery, and testing",
+    title: "AI Code Review & Debugging",
     blurb:
-      "Containers on Kubernetes, automated build and deployment pipelines, and unit and integration tests that make releases routine.",
-    stack: ["Kubernetes", "Docker", "Alibaba Cloud", "Jenkins", "GitLab CI/CD"],
+      "Review AI-generated code for functional correctness, computational complexity, memory efficiency, execution behavior, and language-specific failure patterns.",
+    stack: ["Rust Ownership", "Go Concurrency", "C++ Memory Management", "Python", "Debugging"],
     proof: [
-      { label: "Services moved to Kubernetes", href: "#case-kubernetes-migration" },
-      { label: "Critical-service coverage at 85%", href: "#case-test-automation" },
+      { label: "Language-specific failure analysis", href: "#case-language-failures" },
+      { label: "Reproducible failure documentation", href: "#case-failure-docs" },
     ],
   },
   {
-    title: "Full-stack and AI features",
+    title: "ML Workflows & Data Evaluation",
     blurb:
-      "Dashboards in React and Vue with role-based access, and document search built on embeddings and retrieval-augmented generation.",
-    stack: ["React", "TypeScript", "Vue.js", "Python", "RAG"],
+      "Build evaluation datasets, validate annotations, automate quality checks, and develop workflows for assessing conversational AI performance and training-data quality.",
+    stack: ["Python", "PyTorch", "TensorFlow", "scikit-learn", "NLP", "RAG"],
     proof: [
-      { label: "AI-powered knowledge search", href: "#case-knowledge-search" },
-      { label: "Operations dashboards in React", href: "#case-ops-dashboards" },
+      { label: "Conversational AI assessment", href: "#case-conversational-ai" },
+      { label: "Evaluation dataset tooling", href: "#case-eval-tooling" },
     ],
   },
 ];

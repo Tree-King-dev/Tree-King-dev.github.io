@@ -420,13 +420,12 @@ const AboutSection = () => {
 
                 {/* Story + actions */}
                 <motion.div ref={setCard(4)} className={`${card} md:col-span-6 lg:col-span-8 p-6 md:p-8 flex flex-col`}>
-                  <h3 className="t-heading text-3xl md:text-4xl">From business apps to microservices</h3>
+                  <h3 className="t-heading text-3xl md:text-4xl">From ML workflows to LLM evaluation</h3>
                   <DrawRule className="w-10 bg-line mt-5 mb-5" />
                   <p className="t-body text-snow/70">
-                    I started on Java business applications at Chengdu Qiyuan, moved into multi-tenant SaaS and
-                    technical leadership at Chengdu Tiancheng, and now build Spring Boot microservices, Kafka pipelines,
-                    and Kubernetes deployments as a senior engineer at Chengdu Rongyun: systems that hold up in
-                    production, not just in a demo.
+                    I started on machine learning workflows and data evaluation at Senti AI, moved into conversational AI
+                    assessment and training-data quality at PAND.AI, and now design AI training tasks, golden solutions,
+                    and evaluation rubrics at Pareto AI: rigorous assessment that improves AI model quality.
                   </p>
                   <button
                     type="button"

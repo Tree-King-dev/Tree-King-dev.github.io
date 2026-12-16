@@ -38,7 +38,7 @@ const COMMAND_LIST = [
 ];
 
 const BOOT_LINES: { type: HistoryEntry["type"]; text: string }[] = [
-  { type: "system", text: "booting TAILONG_OS v2.4.1 …" },
+  { type: "system", text: "booting XANDER_OS v2.4.1 …" },
   { type: "system", text: "mounting /career … ok" },
   { type: "system", text: "establishing secure line … ok" },
   { type: "system", text: 'Authorization recognized. Type "help" to view directory.' },
@@ -341,7 +341,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
           newHistory.push({
             type: "output",
             text:
-              "IDENTITY: TAILONG LIN (CALL ME JAMES)\nROLE: SENIOR SOFTWARE ENGINEER | BACKEND & FULL-STACK\nLOC: CHENGDU, SICHUAN, CHINA\nFOCUS: MICROSERVICES, EVENT PIPELINES, CLOUD PLATFORMS & DATABASE PERFORMANCE\nEMAIL: " +
+              "IDENTITY: XANDER LUIS MERCADO\nROLE: SENIOR AI / LLM SOFTWARE ENGINEER | AI MODEL EVALUATION & RLHF\nLOC: CEBU, PHILIPPINES\nFOCUS: AI MODEL EVALUATION, RLHF, MATHEMATICAL REASONING & GOLDEN SOLUTIONS\nEMAIL: " +
               PROFILE.email,
           });
           break;
@@ -437,13 +437,14 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
           newHistory.push({
             type: "output",
             text: (
-              <pre className="my-2 text-[11px] sm:text-xs leading-relaxed whitespace-pre overflow-x-auto">{`* 2021 ── chengdu rongyun · senior software engineer
-│         spring boot microservices · kafka · kubernetes · rag search
-* 2017 ── chengdu tiancheng · software engineer / technical lead
-│         multi-tenant saas · sql tuning · redis · rabbitmq · ci/cd
-* 2012 ── chengdu qiyuan · software engineer
-│         java · spring mvc · hibernate · mysql
-* init ── b.eng. software engineering, chengdu university of information technology`}</pre>
+              <pre className="my-2 text-[11px] sm:text-xs leading-relaxed whitespace-pre overflow-x-auto">{`* 2025 ── pareto ai · senior ai training & llm evaluation engineer
+│         python · c++ · go · rust · rlhf · golden solutions · evaluation rubrics
+* 2022 ── pand.ai · senior ai training & machine learning engineer
+│         conversational ai · nlp · training-data quality · evaluation datasets
+* 2021 ── senti ai · machine learning & data evaluation engineer
+│         python · ml workflows · statistical modeling · predictive analytics
+* 2019 ── m.comp. computer science, national university of singapore
+* init ── b.s. computer science, university of the philippines diliman`}</pre>
             ),
           });
           break;
@@ -516,11 +517,11 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
 `}</pre>
                 </div>
                 <div className="space-y-1">
-                  <div className="text-emerald-400 font-bold underline">tailong@os</div>
-                  <div className="text-xs">OS: tailong-sh 1.0</div>
+                  <div className="text-emerald-400 font-bold underline">xander@os</div>
+                  <div className="text-xs">OS: xander-sh 1.0</div>
                   <div className="text-xs">Host: portfolio-v3</div>
                   <div className="text-xs">Kernel: react-v18.x</div>
-                  <div className="text-xs">Shell: tailong-sh</div>
+                  <div className="text-xs">Shell: xander-sh</div>
                   <div className="text-xs">Uptime: {uptimeYears} years (production-tested)</div>
                   <div className="text-xs">Terminal: matrix-{theme}</div>
                 </div>
@@ -674,7 +675,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
           <div className="flex items-center gap-3">
             <Terminal size={14} className="text-muted" aria-hidden="true" />
             <span className="t-label">Terminal</span>
-            <span className="t-figure text-[11px] text-muted hidden sm:inline">tailong@os:~</span>
+            <span className="t-figure text-[11px] text-muted hidden sm:inline">xander@os:~</span>
           </div>
           <button
             type="button"
@@ -699,7 +700,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
               >
                 {line.type === "input" ? (
                   <>
-                    <span className="shrink-0 opacity-70">tailong@os:~$</span>
+                    <span className="shrink-0 opacity-70">xander@os:~$</span>
                     <span className="text-white font-bold">{line.text}</span>
                   </>
                 ) : (
@@ -710,7 +711,7 @@ export default function TerminalOverlay({ forceOpen = false, onClose }: Terminal
 
             {!isBooting && (
               <form onSubmit={handleCommand} className="flex gap-2 items-center mt-3 group">
-                <span className="opacity-70">tailong@os:~$</span>
+                <span className="opacity-70">xander@os:~$</span>
                 <input
                   ref={inputRef}
                   type="text"

@@ -46,9 +46,9 @@ const WorkSection = () => {
         }
       >
         <p>
-          Microservices, Kafka pipelines, and Kubernetes at Chengdu Rongyun, multi-tenant SaaS at Chengdu Tiancheng,
-          and Java business applications before that.{" "}
-          <span className="text-snow">Employer specifics are kept general.</span>
+          AI model evaluation, RLHF, and golden solutions at Pareto AI, conversational AI assessment at PAND.AI,
+          and ML workflows at Senti AI.{" "}
+          <span className="text-snow">Building evaluation frameworks that improve AI quality.</span>
         </p>
         {PROFILE.links.github && (
           <ExternalLink

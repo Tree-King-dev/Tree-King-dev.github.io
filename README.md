@@ -1,6 +1,6 @@
-# Tailong Lin, Senior Software Engineer
+# Xander Luis Mercado, Senior AI / LLM Software Engineer
 
-**Java · Python · Spring Boot · Kafka · Kubernetes · React**
+**Python · C++ · Go · Rust · AI Model Evaluation · RLHF · Mathematical Reasoning**
 
 The source of [tree-king-dev.github.io](https://tree-king-dev.github.io/): a scroll-driven personal site in React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
 

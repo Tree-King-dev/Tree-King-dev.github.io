@@ -1,239 +1,217 @@
 import {
   Bot,
-  Boxes,
-  Building2,
-  Cloud,
-  Database,
+  Brain,
+  Bug,
+  Calculator,
+  Code,
   FlaskConical,
   GitBranch,
-  LayoutDashboard,
-  Radio,
-  Server,
+  Microscope,
+  Shield,
   Workflow,
   type LucideIcon,
 } from "lucide-react";
 
-export type ProjectCategory = "AI" | "Backend" | "Data" | "Cloud" | "DevOps" | "Full-stack" | "Testing";
+export type ProjectCategory = "AI" | "Evaluation" | "Math" | "ML" | "Testing" | "Research";
 
 export interface Project {
-  slug: string; // URL friendly identifier
+  slug: string;
   title: string;
-  cardTitle?: string; // The shorter title the Work card shows; falls back to title
+  cardTitle?: string;
   description: string;
   category?: ProjectCategory;
-  /** Problem, approach and outcome: left out where there is nothing specific and true to say */
   problem?: string;
   solution?: string;
   outcome?: string;
   tags: string[];
   featured?: boolean;
   icon: LucideIcon;
-  /** Own-time, open-source work: its repository */
   repo?: string;
-  /** A line under the headline, such as the employer */
   origin?: string;
 }
 
-// Professional work from the résumé. Every figure here is one the résumé states.
 export const projects: Project[] = [
   {
-    slug: "enterprise-workflow-platform",
-    title: "Enterprise Workflow and Operations Platform",
-    cardTitle: "Enterprise Workflow Platform",
+    slug: "llm-evaluation-tasks",
+    title: "LLM Coding Assessment & Training Tasks",
+    cardTitle: "LLM Evaluation Tasks",
     description:
-      "A scalable platform for managing approvals, financial records, internal operations, and reporting.",
-    category: "Backend",
-    problem:
-      "Approvals, financial records, and internal operations needed one platform that scales with the business",
-    solution:
-      "Designed distributed backend services, optimized PostgreSQL query performance, and built React dashboards with role-based access controls and automated deployment pipelines",
-    outcome:
-      "About 80,000 active users, and more than 1.5 million events handled daily",
-    tags: ["Java", "Spring Boot", "PostgreSQL", "Redis", "Kafka", "React", "Kubernetes"],
-    icon: Workflow,
-    featured: true,
-    origin: "Chengdu Rongyun Digital Technology",
-  },
-  {
-    slug: "kafka-event-pipelines",
-    title: "Asynchronous Event Pipelines on Kafka",
-    cardTitle: "Kafka Event Pipelines",
-    description:
-      "Asynchronous processing pipelines that move heavy business workloads off the request path.",
-    category: "Data",
-    solution:
-      "Developed asynchronous processing pipelines with Apache Kafka for the platform's business events",
-    outcome:
-      "Over 1.5 million business events handled daily",
-    tags: ["Apache Kafka", "Java", "Spring Boot", "Event processing"],
-    icon: Radio,
-    featured: true,
-    origin: "Chengdu Rongyun Digital Technology",
-  },
-  {
-    slug: "api-modernization",
-    title: "Legacy REST APIs, Rebuilt",
-    cardTitle: "API Modernization",
-    description:
-      "Legacy REST APIs rebuilt on Spring Boot and PostgreSQL, with slow queries tuned and hot paths cached.",
-    category: "Backend",
-    problem:
-      "Legacy REST APIs had become slow",
-    solution:
-      "Rebuilt the APIs using Spring Boot and PostgreSQL, with query optimization and Redis caching",
-    outcome:
-      "Average response latency reduced by 38%",
-    tags: ["Spring Boot", "PostgreSQL", "Redis", "REST APIs"],
-    icon: Server,
-    featured: true,
-    origin: "Chengdu Rongyun Digital Technology",
-  },
-  {
-    slug: "kubernetes-migration",
-    title: "Kubernetes Migration on Alibaba Cloud",
-    cardTitle: "Kubernetes Migration",
-    description:
-      "Containerized backend services moved onto Kubernetes on Alibaba Cloud.",
-    category: "Cloud",
-    solution:
-      "Migrated containerized backend services to Kubernetes on Alibaba Cloud",
-    outcome:
-      "Better deployment reliability and service availability",
-    tags: ["Kubernetes", "Docker", "Alibaba Cloud", "CI/CD"],
-    icon: Cloud,
-    featured: true,
-    origin: "Chengdu Rongyun Digital Technology",
-  },
-  {
-    slug: "test-automation",
-    title: "Automated Testing for Critical Services",
-    cardTitle: "Test Automation",
-    description:
-      "Unit and integration tests for the services the business depends on most.",
-    category: "Testing",
-    solution:
-      "Introduced automated unit and integration tests with JUnit, Mockito, and Testcontainers",
-    outcome:
-      "Critical-service test coverage raised to 85%",
-    tags: ["JUnit", "Mockito", "Testcontainers", "Java"],
-    icon: FlaskConical,
-    origin: "Chengdu Rongyun Digital Technology",
-  },
-  {
-    slug: "knowledge-search",
-    title: "AI-Powered Internal Knowledge Search",
-    cardTitle: "AI Knowledge Search",
-    description:
-      "An internal application that lets employees search technical documentation with natural-language questions.",
+      "Challenging AI training and evaluation tasks in Python, C++, Go, Rust, and Java to assess coding accuracy, algorithmic reasoning, and technical compliance.",
     category: "AI",
     problem:
-      "Employees needed a faster way to find answers in technical documentation",
+      "AI models need rigorous evaluation across multiple programming languages and problem domains",
     solution:
-      "Implemented document ingestion, text chunking, embedding generation, vector search, and retrieval-augmented response generation, integrated with existing authentication and internal APIs",
+      "Designed multi-language evaluation tasks covering algorithms, data structures, concurrency, and mathematical computations with structured rubrics",
     outcome:
-      "Evaluation cases check answer relevance and reduce unsupported responses",
-    tags: ["Python", "FastAPI", "LangChain", "PostgreSQL", "Vector search", "OpenAI API"],
-    icon: Bot,
+      "Consistent model comparisons, response ranking, and detailed technical feedback",
+    tags: ["Python", "C++", "Go", "Rust", "Java", "RLHF", "SFT"],
+    icon: Code,
     featured: true,
-    origin: "Chengdu Rongyun Digital Technology",
+    origin: "Pareto AI",
   },
   {
-    slug: "ops-dashboards",
-    title: "Operations Dashboards in React",
-    cardTitle: "Operations Dashboards",
+    slug: "golden-solutions",
+    title: "Golden Solutions & Reference Implementations",
+    cardTitle: "Golden Solutions",
     description:
-      "Internal dashboards that improve operational reporting and reduce manual processing.",
-    category: "Full-stack",
-    solution:
-      "Built internal dashboards using React, TypeScript, and Ant Design",
-    outcome:
-      "Clearer operational reporting and less manual processing",
-    tags: ["React", "TypeScript", "Ant Design"],
-    icon: LayoutDashboard,
-    origin: "Chengdu Rongyun Digital Technology",
-  },
-  {
-    slug: "multi-tenant-saas",
-    title: "Multi-Tenant SaaS Management System",
-    cardTitle: "Multi-Tenant SaaS",
-    description:
-      "A multi-tenant business management platform for customer accounts, billing, reporting, and administrative workflows.",
-    category: "Backend",
+      "Reference implementations supported by deterministic tests, expected outputs, and clearly defined acceptance criteria.",
+    category: "Evaluation",
     problem:
-      "Many business customers had to share infrastructure while their data stayed isolated",
+      "Model evaluation requires ground-truth solutions with verifiable correctness",
     solution:
-      "Designed tenant-aware database access, developed reusable API services, and introduced asynchronous background processing",
+      "Developed golden solutions with comprehensive test suites, edge-case coverage, and acceptance criteria for consistent evaluation",
     outcome:
-      "Reporting 45% faster through SQL tuning, caching, and indexing, for over 120 business customers",
-    tags: ["Java", "Spring Cloud", "Vue.js", "MySQL", "Redis", "RabbitMQ"],
-    icon: Boxes,
+      "Reproducible evaluation framework supporting consistent model comparisons",
+    tags: ["Python", "C++", "Go", "Rust", "Unit Testing", "Integration Testing"],
+    icon: FlaskConical,
     featured: true,
-    origin: "Chengdu Tiancheng Software Solutions",
+    origin: "Pareto AI",
   },
   {
-    slug: "cicd-and-services",
-    title: "CI/CD Pipelines and Independently Deployable Services",
-    cardTitle: "CI/CD and Service Refactoring",
+    slug: "evaluation-rubrics",
+    title: "Structured Evaluation Rubrics & Response Ranking",
+    cardTitle: "Evaluation Rubrics",
     description:
-      "Automated builds, tests, and deployments, and legacy monolithic modules split into services.",
-    category: "DevOps",
+      "Structured rubrics for consistent model comparisons, response ranking, and detailed technical feedback.",
+    category: "Evaluation",
     solution:
-      "Built CI/CD pipelines using Jenkins, Docker, and GitLab, and refactored legacy monolithic modules into independently deployable services",
+      "Created multi-dimensional rubrics covering correctness, efficiency, edge-case handling, and code quality",
     outcome:
-      "Less release coordination and simpler maintenance",
-    tags: ["Jenkins", "Docker", "GitLab", "Microservices"],
+      "Standardized evaluation process for AI model assessment",
+    tags: ["RLHF", "Human Preference Evaluation", "Response Ranking", "Benchmarking"],
+    icon: Workflow,
+    featured: true,
+    origin: "Pareto AI",
+  },
+  {
+    slug: "math-evaluation",
+    title: "Mathematical Solution Assessment",
+    cardTitle: "Math Evaluation",
+    description:
+      "Assessment of mathematical solutions involving probability, linear algebra, combinatorics, numerical analysis, and optimization.",
+    category: "Math",
+    problem:
+      "AI-generated mathematical solutions often contain subtle errors in assumptions, calculations, and reasoning",
+    solution:
+      "Developed systematic assessment methodologies for mathematical reasoning across probability, linear algebra, graph theory, and optimization",
+    outcome:
+      "Identified and documented recurring error patterns in AI mathematical reasoning",
+    tags: ["Probability", "Linear Algebra", "Combinatorics", "Optimization", "Numerical Methods"],
+    icon: Calculator,
+    featured: true,
+    origin: "Pareto AI",
+  },
+  {
+    slug: "adversarial-testing",
+    title: "Adversarial & Edge-Case Testing",
+    cardTitle: "Adversarial Testing",
+    description:
+      "Adversarial and edge-case tests designed to uncover incomplete implementations, incorrect assumptions, and algorithmic weaknesses.",
+    category: "Testing",
+    solution:
+      "Designed adversarial test cases targeting boundary conditions, concurrent access patterns, memory edge cases, and algorithmic corner cases",
+    outcome:
+      "Uncovered hidden failures in AI-generated implementations",
+    tags: ["Adversarial Testing", "Edge Cases", "Debugging", "Error Analysis"],
+    icon: Shield,
+    featured: true,
+    origin: "Pareto AI",
+  },
+  {
+    slug: "language-failures",
+    title: "Language-Specific Failure Analysis",
+    cardTitle: "Language Failure Analysis",
+    description:
+      "Analysis of programming-language-specific failures involving Rust ownership, Go concurrency patterns, and C++ memory management.",
+    category: "AI",
+    solution:
+      "Investigated and documented language-specific failure patterns in AI-generated code across Rust, Go, and C++",
+    outcome:
+      "Reproducible failure cases and documented patterns to improve AI training data quality",
+    tags: ["Rust", "Go", "C++", "Memory Management", "Concurrency", "Ownership"],
+    icon: Bug,
+    featured: true,
+    origin: "Pareto AI",
+  },
+  {
+    slug: "algorithm-analysis",
+    title: "Algorithm & Complexity Analysis",
+    cardTitle: "Algorithm Analysis",
+    description:
+      "Investigation of reasoning and implementation failures involving graph algorithms, dynamic programming, recursion, and concurrency.",
+    category: "Math",
+    solution:
+      "Analyzed algorithmic implementations for correctness, computational complexity, and handling of edge cases in graph theory, DP, and recursive solutions",
+    outcome:
+      "Identified systematic failure patterns in AI algorithmic reasoning",
+    tags: ["Graph Theory", "Dynamic Programming", "Recursion", "Algorithmic Complexity"],
+    icon: Brain,
+    origin: "Pareto AI",
+  },
+  {
+    slug: "conversational-ai",
+    title: "Conversational AI Performance Assessment",
+    cardTitle: "Conversational AI Assessment",
+    description:
+      "Workflows for assessing conversational AI performance, training-data quality, response consistency, and ML model behavior.",
+    category: "ML",
+    solution:
+      "Developed assessment workflows covering NLU, programming, mathematical reasoning, and analytical problem-solving evaluation",
+    outcome:
+      "Improved training-data quality and model behavior consistency",
+    tags: ["NLP", "Conversational AI", "Machine Learning", "Data Quality"],
+    icon: Bot,
+    origin: "PAND.AI",
+  },
+  {
+    slug: "eval-tooling",
+    title: "Evaluation Dataset Tooling",
+    cardTitle: "Eval Dataset Tools",
+    description:
+      "Python utilities to prepare evaluation datasets, validate annotations, automate quality checks, and summarize assessment results.",
+    category: "ML",
+    solution:
+      "Built Python utilities for dataset preparation, annotation validation, automated quality checks, and result summarization",
+    outcome:
+      "Streamlined evaluation pipeline with automated quality assurance",
+    tags: ["Python", "Data Processing", "Automation", "Quality Assurance"],
     icon: GitBranch,
-    origin: "Chengdu Tiancheng Software Solutions",
+    origin: "PAND.AI",
   },
   {
-    slug: "business-management-apps",
-    title: "Java Business Management Applications",
-    cardTitle: "Business Management Apps",
+    slug: "ml-workflows",
+    title: "ML & Data Analysis Workflows",
+    cardTitle: "ML Workflows",
     description:
-      "Business management applications for local enterprises: inventory, order management, and financial reporting.",
-    category: "Backend",
+      "Machine learning and data analysis workflows for statistical modeling, predictive analytics, and computational problem-solving.",
+    category: "ML",
     solution:
-      "Built backend services with Java, Spring MVC, Hibernate, and MySQL, plus REST APIs connecting internal platforms with external business systems",
+      "Developed ML workflows for supervised learning, classification, regression, and model evaluation with structured datasets",
     outcome:
-      "Daily transactional workflows supported, with fewer repeated application failures",
-    tags: ["Java", "Spring MVC", "Hibernate", "MySQL", "JavaScript"],
-    icon: Building2,
-    origin: "Chengdu Qiyuan Information Technology",
-  },
-  {
-    slug: "data-consistency",
-    title: "Relational Schemas and Stored Procedures",
-    cardTitle: "Database Design",
-    description:
-      "Relational database schemas, indexes, and stored procedures behind the business applications.",
-    category: "Data",
-    solution:
-      "Designed and maintained relational database schemas, indexes, and stored procedures",
-    outcome:
-      "Better data consistency",
-    tags: ["MySQL", "SQL", "Stored procedures", "Schema design"],
-    icon: Database,
-    origin: "Chengdu Qiyuan Information Technology",
+      "Reliable data processing pipeline for statistical modeling and predictive analytics",
+    tags: ["Python", "Machine Learning", "Statistical Modeling", "Predictive Analytics"],
+    icon: Microscope,
+    origin: "Senti AI",
   },
 ];
 
 /** What the Work section shows, by slug, newest work first */
 export const WORK = {
-  rongyun: [
-    "enterprise-workflow-platform",
-    "kafka-event-pipelines",
-    "api-modernization",
-    "kubernetes-migration",
-    "test-automation",
-    "knowledge-search",
-    "ops-dashboards",
+  pareto: [
+    "llm-evaluation-tasks",
+    "golden-solutions",
+    "evaluation-rubrics",
+    "math-evaluation",
+    "adversarial-testing",
+    "language-failures",
+    "algorithm-analysis",
   ],
-  tiancheng: ["multi-tenant-saas", "cicd-and-services"],
-  qiyuan: ["business-management-apps", "data-consistency"],
+  pandai: ["conversational-ai", "eval-tooling"],
+  sentiai: ["ml-workflows"],
 } as const;
 
 /** Every project the Work section shows, in order */
-export const WORK_ORDER: readonly string[] = [...WORK.rongyun, ...WORK.tiancheng, ...WORK.qiyuan];
+export const WORK_ORDER: readonly string[] = [...WORK.pareto, ...WORK.pandai, ...WORK.sentiai];
 
 export const projectBySlug = (slug: string) => {
   const found = projects.find((p) => p.slug === slug);
